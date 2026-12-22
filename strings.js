@@ -4,7 +4,7 @@ MG.STRINGS = {
     ka: {
         title: 'მაღარო', start: 'დაწყება', loading: 'იტვირთება…', listening: 'ვუსმენ სიმღერას…',
         songs: 'მუსიკა', drop: 'ჩააგდე შენი სიმღერა აქ ან აირჩიე ფაილი', yours: 'შენი',
-        badSong: 'ეს ფაილი ვერ გავხსენი.', shortSong: 'სიმღერა ძალიან მოკლეა ან რიტმი ვერ ვიპოვე.', noSong: 'ჯერ სიმღერა აირჩიე.',
+        badSong: 'ეს ფაილი ვერ გავხსენი.', shortSong: 'სიმღერა ძალიან მოკლეა ან რიტმი ვერ ვიპოვე.',
         sound: 'ხმა', music: 'მუსიკა', effects: 'ეფექტები',
         lab: 'აირჩიე ხმები', labText: 'დააჭირე, მოუსმინე და დატოვე ის, რომელიც მოგწონს.', labMusic: 'მუსიკასთან ერთად',
         s_hitL: 'მარცხენა დარტყმა', s_hitR: 'მარჯვენა დარტყმა', s_core: 'ოქრო', s_hold: 'დაჭერა', s_both: 'ორივე ღილაკი', s_turn: 'შებრუნება', s_miss: 'შეცდომა',
@@ -37,7 +37,7 @@ MG.STRINGS = {
     en: {
         title: 'The Mine', start: 'Start', loading: 'Loading…', listening: 'Listening to the song…',
         songs: 'Music', drop: 'Drop your own song here, or choose a file', yours: 'yours',
-        badSong: 'That file could not be opened.', shortSong: 'The song is too short, or no beat was found in it.', noSong: 'Choose a song first.',
+        badSong: 'That file could not be opened.', shortSong: 'The song is too short, or no beat was found in it.',
         sound: 'Sound', music: 'Music', effects: 'Effects',
         lab: 'Choose sounds', labText: 'Press one to hear it. The last one you press stays.', labMusic: 'Play with the music',
         s_hitL: 'Left strike', s_hitR: 'Right strike', s_core: 'Gold', s_hold: 'Hold', s_both: 'Both buttons', s_turn: 'Turnaround', s_miss: 'Mistake',

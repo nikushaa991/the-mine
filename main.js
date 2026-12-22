@@ -111,7 +111,6 @@
 
     const start = async (tutorial) => {
         if (state === 'loading') return;
-        if (!current()) { say(T('noSong')); return $('file').click(); }
         const visit = visits, mode = easy();
         state = 'loading'; ask(null); for (const id of ['start', 'learn', 'again']) $(id).disabled = true; say(T('loading'), true);
         try {
@@ -327,7 +326,6 @@
     const labClose = () => { clearTimeout(labTimer); audio.stop(); state = 'menu'; screen('menu'); };
     const labMusic = async (e) => {
         if (!e.target.checked) return audio.stop();
-        if (!current()) return;
         await load(song = current());
         if (state === 'lab' && $('labMusic').checked) audio.play(song.buffer, song.track, 0.1);
     };
@@ -374,7 +372,7 @@
     const fit = () => { document.documentElement.style.setProperty('--ui', MG.clamp(Math.min(window.innerWidth / 1600, window.innerHeight / 1000), 0.55, 2)); renderer.resize(); };
     window.addEventListener('resize', fit);
     fit(); texts();
-    if (!host && current()) load(current()).catch(() => {});
+    if (!host) load(current()).catch(() => {});
 
     MG.debug = { get game() { return game; }, get audio() { return audio; }, get state() { return state; }, songs, renderer, wake };
 })();
