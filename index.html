@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>მაღარო · The Mine</title>
+<meta name="description" content="A rhythm game that plays to your own songs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cue" class="hidden"></div>
+<div id="place" class="hidden"></div>
+<canvas id="wall"></canvas>
+<canvas id="stage"></canvas>
+<div id="hurt"></div>
+
+<div id="ui">
+    <div id="hud" class="hidden">
+        <div id="hp">
+            <div class="row"><span data-t="health"></span><b id="hpNum">100</b></div>
+            <div class="bar"><i id="hpLost"></i><i id="hpFill"></i></div>
+        </div>
+        <div id="scoreBox"><b id="score">0</b><span id="mult">×1</span></div>
+        <div id="layerBox">
+            <div class="row"><span id="layerName"></span></div>
+            <div class="bar"><i id="layerFill"></i></div>
+            <div id="songLine"><span id="songName"></span><span id="songTime"></span></div>
+        </div>
+        <div id="banner"><div id="bannerIcon"></div><div><h2 id="bannerTitle"></h2><p id="bannerText"></p></div></div>
+    </div>
+    <div id="count" class="hidden"><span data-t="ready"></span><b id="countNum"></b></div>
+</div>
+
+<div id="menu" class="screen">
+    <div class="panel mid" id="mainMenu">
+        <header><h1 data-t="title"></h1><button id="lang" class="ghost"></button><button id="leave" class="ghost" data-t="leave"></button></header>
+        <div id="options">
+            <h3 data-t="songs"></h3>
+            <div id="songs" role="radiogroup"></div>
+            <label id="drop"><input id="file" type="file" accept="audio/*,.ogg,.mp3,.wav,.flac,.m4a"><span data-t="drop"></span></label>
+            <p id="tip"></p>
+            <h3 data-t="sound"></h3>
+            <div class="set"><label for="vMusic" data-t="music"></label><input id="vMusic" type="range" min="0" max="1" step="0.01"></div>
+            <div class="set"><label for="vSfx" data-t="effects"></label><input id="vSfx" type="range" min="0" max="1" step="0.01"></div>
+            <button id="openLab" class="small" data-t="lab"></button> <button id="hear" class="small" data-t="hear"></button>
+        </div>
+        <div id="heard" class="hidden"><span id="heardText" role="status"></span><button id="heardYes" class="small" data-t="yes"></button><button id="heardNo" class="small" data-t="no"></button></div>
+        <p id="note" role="status"></p>
+        <div id="modes" role="radiogroup">
+            <button id="easy" role="radio"><b data-t="easy"></b><span id="easyText"></span></button>
+            <button id="hard" role="radio"><b data-t="hard"></b><span data-t="hardText"></span></button>
+        </div>
+        <footer><button id="start" class="main" data-t="start"></button><button id="learn"></button></footer>
+    </div>
+</div>
+
+<div id="pause" class="screen hidden"><div class="panel">
+    <h1 data-t="paused"></h1>
+    <div class="buttons"><button id="go" class="main" data-t="go"></button><button id="quit" data-t="menu"></button></div>
+</div></div>
+
+<div id="result" class="screen hidden"><div class="panel">
+    <h1 id="resTitle"></h1>
+    <div id="resScore"></div><p id="resBest"></p><p id="resRank" role="status"></p>
+    <dl id="resList"></dl>
+    <p id="resNext"></p>
+    <div class="buttons"><button id="again" class="main" data-t="again"></button><button id="toMenu" data-t="menu"></button></div>
+</div></div>
+
+<div id="lab" class="screen hidden"><div class="panel mid">
+    <h1 data-t="lab"></h1><p data-t="labText"></p>
+    <div id="labRows"></div>
+    <div class="checks"><label><input id="labMusic" type="checkbox"><span data-t="labMusic"></span></label></div>
+    <div class="buttons"><button id="labClose" class="main" data-t="close"></button></div>
+</div></div>
+
+<script src="config.js"></script>
+<script src="strings.js"></script>
+<script src="synth.js"></script>
+<script src="analyze.js"></script>
+<script src="chart.js"></script>
+<script src="game.js"></script>
+<script src="audio.js"></script>
+<script src="render.js"></script>
+<script>MG.TRACKS = []; MG.BEATS = {};</script>
+<script src="main.js"></script>
+</body>
+</html>
