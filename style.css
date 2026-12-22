@@ -120,6 +120,8 @@ input[type=checkbox] { accent-color: var(--gold); width: 15px; height: 15px; ver
 
 .buttons { display: flex; gap: 10px; margin-top: 24px; }
 .buttons button { flex: 1; }
+#pause .buttons { flex-direction: column; }
+#pause .buttons button { padding: 13px 20px; }
 #resScore { font-size: 54px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 8px; color: var(--radiance); }
 #resBest { color: var(--gold); font-weight: 600; }
 dl { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 18px; font-size: 15px; }
@@ -132,7 +134,7 @@ dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
 .game body:not(.open) #stage, .game body:not(.open) #hurt, .game body:not(.open) #ui, .game body:not(.open) .screen { display: none; }
 .game .open #cue, .game .open #place { display: none; }
 .game #leave { display: block; }
-html:not(.game) #hear { display: none; }
+html:not(.game) #hear, html:not(.game) #quit { display: none; }
 .game body.open { background: rgba(8, 12, 24, 0.62); }
 .game .screen { background: none; }
 .game .panel { zoom: var(--ui); }

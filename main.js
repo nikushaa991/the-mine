@@ -109,9 +109,9 @@
     };
 
 
-    const start = async (tutorial) => {
+    const start = async (tutorial, mode = easy()) => {
         if (state === 'loading') return;
-        const visit = visits, mode = easy();
+        const visit = visits;
         state = 'loading'; ask(null); for (const id of ['start', 'learn', 'again']) $(id).disabled = true; say(T('loading'), true);
         try {
             const a = await wake();
@@ -226,10 +226,10 @@
         learned(); send();
         setTimeout(() => result(how), { dead: 1700, won: 2000, quit: 0 }[how]);
     };
+    const keepBest = (score) => { const old = set.best[song.id] || 0; if (score > old) { set.best[song.id] = score; save(); } return old; };
     const result = (how) => {
         if (state !== 'over') return;
-        const r = game.result(), old = set.best[song.id] || 0, mine = run;
-        if (r.score > old) { set.best[song.id] = r.score; save(); }
+        const r = game.result(), old = keepBest(r.score), mine = run;
         $('resTitle').textContent = T({ dead: 'done', won: 'won', quit: 'stopped' }[how]);
         $('resScore').textContent = r.score.toLocaleString('en-US');
         $('resBest').textContent = r.score > old ? T('record') : old ? T('bestScore', old.toLocaleString('en-US')) : '';
@@ -264,6 +264,17 @@
         if (state !== 'counting') return;
         await audio.resume();
         state = 'play'; steer(); lastFrame = performance.now(); raf = requestAnimationFrame(frame);
+    };
+
+    const quit = async () => { await audio.ctx.resume(); state = 'play'; end('quit'); };
+    const restart = async () => {
+        if (state !== 'paused') return;
+        const visit = visits, { tutorial, easy: mode } = run;
+        state = 'over';
+        audio.stop(); renderer.wipe(); $('hud').classList.add('hidden'); $('banner').classList.remove('on');
+        learned(); keepBest(game.result().score); send();
+        await run.saved;   // the server has one run per player: the old one has to be in before the new one starts
+        if (visit === visits) start(tutorial, mode);
     };
 
 
@@ -355,7 +366,7 @@
     $('start').onclick = () => start(false); $('learn').onclick = () => start(true);
     $('again').onclick = () => start(run.tutorial && !run.first);
     $('toMenu').onclick = toMenu; $('go').onclick = unpause;
-    $('quit').onclick = async () => { await audio.ctx.resume(); state = 'play'; end('quit'); };
+    $('restart').onclick = restart; $('quit').onclick = quit; $('exit').onclick = host ? leave : quit;
     $('easy').onclick = () => { set.easy = true; save(); showMode(); }; $('hard').onclick = () => { set.easy = false; save(); showMode(); };
     $('hear').onclick = hearing; $('heardYes').onclick = () => heard(true); $('heardNo').onclick = () => heard(false);
     $('openLab').onclick = labOpen; $('labClose').onclick = labClose; $('labMusic').onchange = labMusic;
